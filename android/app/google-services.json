@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "188548832293",
+    "project_id": "bitsgate1",
+    "storage_bucket": "bitsgate1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:188548832293:android:d6ad1535784fd11bf8b3cc",
+        "android_client_info": {
+          "package_name": "com.example.bits_gate"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "188548832293-of3b8dcpkq8uplc2i8mdiek2hiqko3lm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyADsd9wsaiXYfo5Fhg3bldAgl2Y-Pmd-98"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "188548832293-of3b8dcpkq8uplc2i8mdiek2hiqko3lm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

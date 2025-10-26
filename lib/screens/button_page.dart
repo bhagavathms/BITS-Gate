@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'create_pass_screen.dart';
+import '../google_sign_in.dart';
+import 'package:provider/provider.dart';
 
 class ButtonPage extends StatelessWidget {
   const ButtonPage({super.key});
@@ -36,11 +38,17 @@ class ButtonPage extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.white,
                   foregroundColor: Colors.black,
-                  padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 28,
+                    vertical: 14,
+                  ),
                 ),
                 child: const Text('Create Pass'),
                 onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (_) => const CreatePassScreen()));
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const CreatePassScreen()),
+                  );
                 },
               ),
               const SizedBox(height: 18),
@@ -48,13 +56,35 @@ class ButtonPage extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.white,
                   foregroundColor: Colors.black,
-                  padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 28,
+                    vertical: 14,
+                  ),
                 ),
                 child: const Text('View History'),
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('View History - coming soon')),
                   );
+                },
+              ),
+              const SizedBox(height: 18),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.white,
+                  foregroundColor: Colors.black,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 28,
+                    vertical: 14,
+                  ),
+                ),
+                child: const Text('Sign Out'),
+                onPressed: () async {
+                  final provider = Provider.of<GoogleSignInProvider>(
+                    context,
+                    listen: false,
+                  );
+                  await provider.logout();
                 },
               ),
             ],
