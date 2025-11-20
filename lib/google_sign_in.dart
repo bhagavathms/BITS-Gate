@@ -1,49 +1,68 @@
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:provider/provider.dart';
+import '../providers/student_provider.dart';
 
 class GoogleSignInProvider extends ChangeNotifier {
-  final GoogleSignIn googleSignIn = GoogleSignIn();
+  final googleSignIn = GoogleSignIn(
+    scopes: ['email'],
+    // iOS client ID from GoogleService-Info.plist
+    clientId: '908035215845-2l44uuiu5jhse9ipvudldosojnagim6j.apps.googleusercontent.com',
+  );
   GoogleSignInAccount? _user;
 
   GoogleSignInAccount? get user => _user;
 
-  Future<void> googleLogin() async {
+  Future<void> googleLogin(BuildContext context) async {
     try {
-      // 1️⃣ Ask user to pick an account
+      debugPrint('🔵 Starting Google Sign-In...');
       final googleUser = await googleSignIn.signIn();
-      if (googleUser == null) return; // user cancelled
+      if (googleUser == null) {
+        debugPrint('⚠️ User cancelled sign-in');
+        return; // User cancelled
+      }
+      debugPrint('✅ Google Sign-In successful: ${googleUser.email}');
       _user = googleUser;
 
-      // 2️⃣ Authenticate with Firebase
       final googleAuth = await googleUser.authentication;
       final credential = GoogleAuthProvider.credential(
         accessToken: googleAuth.accessToken,
         idToken: googleAuth.idToken,
       );
 
-      final userCredential = await FirebaseAuth.instance.signInWithCredential(
-        credential,
-      );
+      final userCredential =
+          await FirebaseAuth.instance.signInWithCredential(credential);
       final user = userCredential.user;
 
-      // 3️⃣ Restrict to BITS domain
+      // ✅ Allow only official BITS emails
       if (user == null ||
           !user.email!.toLowerCase().endsWith('@pilani.bits-pilani.ac.in')) {
-        // Immediately revoke access
         await FirebaseAuth.instance.signOut();
         await googleSignIn.signOut();
-
         throw Exception(
-          'Please sign in using your official BITS Pilani email address.',
-        );
+            'Please use your official @pilani.bits-pilani.ac.in email.');
       }
 
-      // 4️⃣ If valid, continue
+      // ✅ Load student info from Firebase automatically
+      if (context.mounted) {
+        Provider.of<StudentProvider>(context, listen: false).loadFromFirebase();
+      }
+
       notifyListeners();
-    } catch (e) {
-      debugPrint('Google sign-in failed: $e');
-      rethrow; // rethrow for UI to handle
+    } catch (e, stackTrace) {
+      debugPrint('❌ Google Sign-in error: $e');
+      debugPrint('Stack trace: $stackTrace');
+      
+      // Sign out on error to clean up state
+      try {
+        await googleSignIn.signOut();
+        await FirebaseAuth.instance.signOut();
+      } catch (signOutError) {
+        debugPrint('Error during cleanup: $signOutError');
+      }
+      
+      rethrow;
     }
   }
 

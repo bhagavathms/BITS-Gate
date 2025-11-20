@@ -1,33 +1,41 @@
 {
   "project_info": {
-    "project_number": "188548832293",
-    "project_id": "bitsgate1",
-    "storage_bucket": "bitsgate1.firebasestorage.app"
+    "project_number": "908035215845",
+    "project_id": "bits-gate",
+    "storage_bucket": "bits-gate.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:188548832293:android:d6ad1535784fd11bf8b3cc",
+        "mobilesdk_app_id": "1:908035215845:android:030c347fcd41bef600df0c",
         "android_client_info": {
           "package_name": "com.example.bits_gate"
         }
       },
       "oauth_client": [
         {
-          "client_id": "188548832293-of3b8dcpkq8uplc2i8mdiek2hiqko3lm.apps.googleusercontent.com",
+          "client_id": "908035215845-f03j6apsl0n3cj3bg4v1lpt9qeefldh3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.bits_gate",
+            "certificate_hash": "0375af46326c6eba45f79b62dfab41723ba1ad91"
+          }
+        },
+        {
+          "client_id": "908035215845-dga8gs9554hognnq9q77rkvl2esv09np.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyADsd9wsaiXYfo5Fhg3bldAgl2Y-Pmd-98"
+          "current_key": "AIzaSyAPid-Yu4bV5VzxIKNOLnPEAJH87y7L6hg"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "188548832293-of3b8dcpkq8uplc2i8mdiek2hiqko3lm.apps.googleusercontent.com",
+              "client_id": "908035215845-dga8gs9554hognnq9q77rkvl2esv09np.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

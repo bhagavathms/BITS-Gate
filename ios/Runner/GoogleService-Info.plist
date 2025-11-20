@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>908035215845-2l44uuiu5jhse9ipvudldosojnagim6j.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.908035215845-2l44uuiu5jhse9ipvudldosojnagim6j</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>908035215845-f03j6apsl0n3cj3bg4v1lpt9qeefldh3.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyB8j1qcbF0YsHc9UGBONm9zY9zoQboGUMM</string>
+	<key>GCM_SENDER_ID</key>
+	<string>908035215845</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.example.bitsGate</string>
+	<key>PROJECT_ID</key>
+	<string>bits-gate</string>
+	<key>STORAGE_BUCKET</key>
+	<string>bits-gate.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:908035215845:ios:43d22a45e13291ef00df0c</string>
+</dict>
+</plist>
